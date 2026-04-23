@@ -274,12 +274,20 @@ export default function Navbar() {
                     </button>
                   </>
                 ) : (
-                  <button
-                    onClick={() => navigate('/Login')}
-                    className="inline-flex items-center justify-center rounded-full bg-[#2F80ED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f6cc7] transition-colors"
-                  >
-                    {t('nav.login')}
-                  </button>
+                  <>
+                    <button
+                      onClick={() => navigate('/Login')}
+                      className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
+                    >
+                      {t('nav.login')}
+                    </button>
+                    <button
+                      onClick={() => navigate('/Signup')}
+                      className="inline-flex items-center justify-center rounded-full bg-[#2F80ED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f6cc7] transition-colors"
+                    >
+                      {t('nav.signup')}
+                    </button>
+                  </>
                 )}
               </>
             )}
@@ -539,7 +547,7 @@ export default function Navbar() {
               <div className="flex-grow" />
 
               {/* Log Out / Login Button */}
-              <div className="mt-auto pt-2 pb-6 flex flex-col items-center">
+              <div className="mt-auto pt-2 pb-6 flex flex-col items-center gap-3">
                 {isAuthenticated ? (
                   <button
                     onClick={handleLogout}
@@ -548,12 +556,20 @@ export default function Navbar() {
                     {t('nav.logout')}
                   </button>
                 ) : (
-                  <button
-                    onClick={() => handleLinkClick("/Login")}
-                    className="w-full h-[50px] rounded-[12px] bg-[#007AFF] text-white font-semibold text-[17px] active:scale-[0.98] active:opacity-90 transition-all flex items-center justify-center shadow-sm"
-                  >
-                    {t('nav.login')}
-                  </button>
+                  <>
+                    <button
+                      onClick={() => handleLinkClick("/Login")}
+                      className="w-full h-[50px] rounded-[12px] bg-white border border-[#007AFF] text-[#007AFF] font-semibold text-[17px] active:scale-[0.98] active:opacity-90 transition-all flex items-center justify-center shadow-sm"
+                    >
+                      {t('nav.login')}
+                    </button>
+                    <button
+                      onClick={() => handleLinkClick("/Signup")}
+                      className="w-full h-[50px] rounded-[12px] bg-[#007AFF] text-white font-semibold text-[17px] active:scale-[0.98] active:opacity-90 transition-all flex items-center justify-center shadow-sm"
+                    >
+                      {t('nav.signup')}
+                    </button>
+                  </>
                 )}
                 <p className="text-center text-[13px] text-[#8E8E93] font-normal mt-4">
                   Version 2.4.0 (Build 302)
